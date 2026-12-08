@@ -22,240 +22,37 @@
       --muted: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 14px;
-    }
-
-    .header {
-      background: var(--card);
-      border: 1px solid rgba(229, 184, 75, 0.25);
-      border-radius: 16px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .header-title h2 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .header-title p {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .scan-count-badge {
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: var(--cyan);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reader-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    #reader {
-      width: 100%;
-      max-width: 360px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    #reader video {
-      object-fit: cover !important;
-      border-radius: 14px;
-    }
-
-    .scanner-status {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .btn {
-      font-family: inherit;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-purple {
-      background: linear-gradient(135deg, #c084fc, #7e22ce);
-      color: #ffffff;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #f3c65f, #c8921e);
-      color: #09111f;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .result-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      min-height: 92px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-    }
-
-    .result-card.success-emp {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--emerald);
-    }
-
-    .result-card.success-guest {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: var(--purple);
-    }
-
-    .result-card.error-scan {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: var(--rose);
-    }
-
-    .result-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .result-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 15, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 18px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 420px;
-      background: #0f1c33;
-      border: 1px solid rgba(229, 184, 75, 0.3);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .modal-header h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .form-control {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.92rem;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(6, 12, 24, 0.85);
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .modal-footer {
-      display: flex;
-      gap: 10px;
-    }
-
-    .modal-footer .btn {
-      flex: 1;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; padding: 14px; }
+    .header { background: var(--card); border: 1px solid rgba(229, 184, 75, 0.25); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .header-title h2 { font-size: 1.02rem; font-weight: 800; color: var(--gold); }
+    .header-title p { font-size: 0.76rem; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .scan-count-badge { background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan); padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .icon-btn { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 6px 10px; font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .reader-card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; align-items: center; margin-bottom: 12px; }
+    #reader { width: 100%; max-width: 360px; border-radius: 14px; overflow: hidden; background: #000; }
+    #reader video { object-fit: cover !important; border-radius: 14px; }
+    .scanner-status { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-top: 8px; text-align: center; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .btn { font-family: inherit; border: none; border-radius: 14px; padding: 13px; font-size: 0.92rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s ease; }
+    .btn:active { transform: scale(0.97); }
+    .btn-purple { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #ffffff; }
+    .btn-gold { background: linear-gradient(135deg, #f3c65f, #c8921e); color: #09111f; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.15); }
+    .result-card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 14px; text-align: center; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s ease; }
+    .result-card.success-emp { background: rgba(16, 185, 129, 0.16); border-color: var(--emerald); }
+    .result-card.success-guest { background: rgba(168, 85, 247, 0.18); border-color: var(--purple); }
+    .result-card.error-scan { background: rgba(244, 63, 94, 0.16); border-color: var(--rose); }
+    .result-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    .result-sub { font-size: 0.86rem; color: var(--muted); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 7, 15, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: 100%; max-width: 420px; background: #0f1c33; border: 1px solid rgba(229, 184, 75, 0.3); border-radius: 20px; padding: 20px; }
+    .modal-header h3 { font-size: 1.08rem; font-weight: 800; color: var(--gold); margin-bottom: 12px; }
+    .form-control { width: 100%; font-family: inherit; font-size: 0.92rem; padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(6, 12, 24, 0.85); color: var(--text); margin-bottom: 12px; }
+    .modal-footer { display: flex; gap: 10px; }
+    .modal-footer .btn { flex: 1; }
   </style>
 </head>
 <body>
@@ -267,7 +64,7 @@
     </div>
     <div class="header-right">
       <div class="scan-count-badge">العمليات: <span id="sessionCount">0</span></div>
-      <button class="icon-btn" onclick="openApiModal()">⚙️</button>
+      <button class="icon-btn" onclick="openApiModal()">⚙️ الإعدادات</button>
     </div>
   </div>
 
@@ -316,13 +113,13 @@
   <!-- API URL Modal -->
   <div class="modal-backdrop" id="apiModal">
     <div class="modal-box">
-      <div class="modal-header"><h3>ربط Google Apps Script Web App</h3></div>
+      <div class="modal-header"><h3>ربط Apps Script Web App</h3></div>
       <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
-        الصق رابط النشر النهائي الذي ينتهي بـ <code>/exec</code>:
+        الصق رابط النشر الذي ينتهي بـ <code>/exec</code>:
       </p>
       <input type="url" id="apiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
       <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="closeApiModal()">إغلاق</button>
+        <button class="btn btn-ghost" onclick="closeApiModal()">إلغاء</button>
         <button class="btn btn-gold" onclick="saveApiUrl()">حفظ الرابط</button>
       </div>
     </div>
@@ -351,7 +148,7 @@
       const val = document.getElementById("apiUrlInput").value.trim();
       localStorage.setItem(API_STORAGE_KEY, val);
       closeApiModal();
-      displayResult('processing', 'تم حفظ الرابط', val ? 'جاهز للإرسال إلى الشيت' : 'لم يتم إدخال رابط بعد');
+      displayResult('processing', 'تم حفظ الرابط', val ? 'جاهز للاتصال المباشر بالشيت' : 'يرجى إدخال الرابط');
     }
 
     function playBeep(type) {
@@ -426,41 +223,62 @@
       event.target.value = "";
     }
 
+    // إرسال عبر JSONP لاستلام اسم الشخص المقروء فوراً على شاشة الهاتف
     function sendAction(action, payload) {
-      const url = getApiUrl();
-      displayResult('processing', 'جاري الإرسال...', 'يرجى الانتظار لحظة');
+      const baseUrl = getApiUrl();
+      displayResult('processing', 'جاري الاستعلام عن البيانات...', 'يرجى الانتظار لحظة');
 
-      if (!url) {
+      if (!baseUrl) {
         playBeep('error');
-        displayResult('error', 'رابط Apps Script غير مضبوط', 'اضغط على أيقونة ⚙️ أعلى اليمين لإدخال رابط /exec');
+        displayResult('error', 'رابط السكريبت غير مضبوط', 'اضغط على ⚙️ الإعدادات بالأعلى واحفظ رابط /exec');
         setTimeout(() => { isProcessing = false; }, 1800);
         return;
       }
 
-      fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(Object.assign({ action: action }, payload))
-      }).then(() => {
+      const cbName = "jsonp_cb_" + Date.now();
+      let queryParams = "?action=" + encodeURIComponent(action) + "&callback=" + cbName;
+
+      if (payload.qrCode) queryParams += "&qrCode=" + encodeURIComponent(payload.qrCode);
+      if (payload.guestName) queryParams += "&guestName=" + encodeURIComponent(payload.guestName);
+
+      const script = document.createElement("script");
+      script.src = baseUrl + queryParams;
+
+      window[cbName] = function(res) {
+        delete window[cbName];
+        document.body.removeChild(script);
+
         sessionCounter++;
         document.getElementById("sessionCount").textContent = sessionCounter;
-        if (action === 'guest') {
-          playBeep('guest');
-          displayResult('guest', 'تم إرسال تسجيل الضيف', payload.guestName || 'ضيف كريم');
+
+        if (res && res.success) {
+          if (res.type === 'guest') {
+            playBeep('guest');
+            displayResult('guest', 'تم تسجيل الضيف بنجاح', res.name);
+          } else {
+            playBeep('emp');
+            displayResult('emp', 'تم التسجيل: ' + res.name, res.department || 'المستشفى البيطري');
+          }
         } else {
-          playBeep('emp');
-          displayResult('emp', 'تم إرسال رمز الباج', payload.qrCode || '');
+          playBeep('error');
+          displayResult('error', 'كود غير مسجل', res.message || 'غير موجود في قائمة الموظفين');
         }
-      }).catch(() => {
-        playBeep('error');
-        displayResult('error', 'تعذر الاتصال بالشبكة', 'تحقق من الإنترنت أو رابط Apps Script');
-      }).finally(() => {
+
         setTimeout(() => {
           isProcessing = false;
           document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
-        }, 2000);
-      });
+        }, 2200);
+      };
+
+      script.onerror = function() {
+        delete window[cbName];
+        try { document.body.removeChild(script); } catch(e){}
+        playBeep('error');
+        displayResult('error', 'خطأ في الاتصال', 'تأكد من صحة رابط Web App وشبكة الإنترنت');
+        setTimeout(() => { isProcessing = false; }, 2200);
+      };
+
+      document.body.appendChild(script);
     }
 
     function displayResult(status, title, sub) {
@@ -508,7 +326,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       initScanner();
       if (!getApiUrl()) {
-        displayResult('processing', 'أدخل رابط السكريبت أولاً', 'اضغط على ⚙️ في الأعلى للصق رابط Web App (/exec)');
+        openApiModal();
       }
     });
   </script>
