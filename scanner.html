@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>قارئ الباجات وتسجيل الحضور - الاستقبال</title>
+  <title>قارئ الباجات وتسجيل الحضور - المستشفى البيطري</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- مكتبة قراءة الـ QR الخفيفة -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
   <style>
@@ -40,7 +39,6 @@
       padding: 14px;
     }
 
-    /* Header */
     .header {
       background: var(--card);
       border: 1px solid rgba(229, 184, 75, 0.25);
@@ -49,43 +47,58 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .header-title h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--gold);
     }
 
     .header-title p {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .scan-count-badge {
       background: rgba(34, 211, 238, 0.12);
       border: 1px solid rgba(34, 211, 238, 0.35);
       color: var(--cyan);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      text-align: center;
     }
 
-    /* Camera Reader Area */
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .reader-card {
       background: var(--card);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 20px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     #reader {
@@ -102,33 +115,32 @@
     }
 
     .scanner-status {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 8px;
       text-align: center;
     }
 
-    /* Actions Bar */
     .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .btn {
       font-family: inherit;
       border: none;
       border-radius: 14px;
-      padding: 14px;
-      font-size: 0.95rem;
+      padding: 13px;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       transition: transform 0.15s ease;
     }
 
@@ -139,7 +151,11 @@
     .btn-purple {
       background: linear-gradient(135deg, #c084fc, #7e22ce);
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3c65f, #c8921e);
+      color: #09111f;
     }
 
     .btn-ghost {
@@ -148,14 +164,13 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Result Toast / Alert Box */
     .result-card {
       background: var(--card);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
-      min-height: 100px;
+      min-height: 92px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -164,7 +179,7 @@
     }
 
     .result-card.success-emp {
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.16);
       border-color: var(--emerald);
     }
 
@@ -174,22 +189,21 @@
     }
 
     .result-card.error-scan {
-      background: rgba(244, 63, 94, 0.15);
+      background: rgba(244, 63, 94, 0.16);
       border-color: var(--rose);
     }
 
     .result-title {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .result-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -208,7 +222,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: #0f1c33;
       border: 1px solid rgba(229, 184, 75, 0.3);
       border-radius: 20px;
@@ -216,7 +230,7 @@
     }
 
     .modal-header h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--gold);
       margin-bottom: 12px;
@@ -225,18 +239,13 @@
     .form-control {
       width: 100%;
       font-family: inherit;
-      font-size: 0.95rem;
-      padding: 12px 14px;
+      font-size: 0.92rem;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(6, 12, 24, 0.85);
       color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--gold);
+      margin-bottom: 12px;
     }
 
     .modal-footer {
@@ -251,41 +260,39 @@
 </head>
 <body>
 
-  <!-- Header -->
   <div class="header">
     <div class="header-title">
       <h2>استقبال بوابة القاعة</h2>
       <p>المستشفى البيطري التعليمي في البصرة</p>
     </div>
-    <div class="scan-count-badge">
-      العمليات: <span id="sessionCount">0</span>
+    <div class="header-right">
+      <div class="scan-count-badge">العمليات: <span id="sessionCount">0</span></div>
+      <button class="icon-btn" onclick="openApiModal()">⚙️</button>
     </div>
   </div>
 
-  <!-- Reader Card -->
   <div class="reader-card">
     <div id="reader"></div>
     <div class="scanner-status" id="scannerStatus">جاري تشغيل الكاميرا...</div>
   </div>
 
-  <!-- Action Grid -->
   <div class="action-grid">
     <button class="btn btn-purple" onclick="openGuestModal()">👤 تسجيل ضيف</button>
     <button class="btn btn-ghost" onclick="openManualModal()">⌨️ إدخال يدوي</button>
   </div>
 
-  <!-- Result Display -->
+  <button class="btn btn-ghost" style="width:100%; margin-bottom:12px;" onclick="triggerFileScan()">🖼️ مسح QR من صورة</button>
+  <input type="file" id="qrFileInput" accept="image/*" style="display:none;" onchange="handleFileScan(event)" />
+
   <div class="result-card" id="resultCard">
     <div class="result-title" id="resultTitle">جاهز للمسح</div>
-    <div class="result-sub" id="resultSub">وجّه كاميرا الهاتف نحو QR Code الموجود بالباج</div>
+    <div class="result-sub" id="resultSub">وجّه الكاميرا نحو رمز QR في الباج</div>
   </div>
 
   <!-- Guest Modal -->
   <div class="modal-backdrop" id="guestModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3>تسجيل ضيف جديد</h3>
-      </div>
+      <div class="modal-header"><h3>تسجيل ضيف جديد</h3></div>
       <input type="text" id="guestNameInput" class="form-control" placeholder="اسم الضيف / الجهة (اختياري)" />
       <div class="modal-footer">
         <button class="btn btn-ghost" onclick="closeGuestModal()">إلغاء</button>
@@ -297,21 +304,55 @@
   <!-- Manual Code Modal -->
   <div class="modal-backdrop" id="manualModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3>إدخال كود الباج يدوياً</h3>
-      </div>
+      <div class="modal-header"><h3>إدخال كود الباج يدوياً</h3></div>
       <input type="text" id="manualCodeInput" class="form-control" placeholder="أدخل رقم أو كود الباج" />
       <div class="modal-footer">
         <button class="btn btn-ghost" onclick="closeManualModal()">إلغاء</button>
-        <button class="btn btn-purple" style="background: linear-gradient(135deg, #f3c65f, #c8921e); color:#000;" onclick="submitManualCode()">بحث وتسجيل</button>
+        <button class="btn btn-gold" onclick="submitManualCode()">بحث وتسجيل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API URL Modal -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3>ربط Google Apps Script Web App</h3></div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        الصق رابط النشر النهائي الذي ينتهي بـ <code>/exec</code>:
+      </p>
+      <input type="url" id="apiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeApiModal()">إغلاق</button>
+        <button class="btn btn-gold" onclick="saveApiUrl()">حفظ الرابط</button>
       </div>
     </div>
   </div>
 
   <script>
+    const API_STORAGE_KEY = "basrah_vet_apps_script_url_v1";
     let html5QrcodeScanner = null;
     let isProcessing = false;
     let sessionCounter = 0;
+
+    function getApiUrl() {
+      return (localStorage.getItem(API_STORAGE_KEY) || "").trim();
+    }
+
+    function openApiModal() {
+      document.getElementById("apiUrlInput").value = getApiUrl();
+      document.getElementById("apiModal").classList.add("open");
+    }
+
+    function closeApiModal() {
+      document.getElementById("apiModal").classList.remove("open");
+    }
+
+    function saveApiUrl() {
+      const val = document.getElementById("apiUrlInput").value.trim();
+      localStorage.setItem(API_STORAGE_KEY, val);
+      closeApiModal();
+      displayResult('processing', 'تم حفظ الرابط', val ? 'جاهز للإرسال إلى الشيت' : 'لم يتم إدخال رابط بعد');
+    }
 
     function playBeep(type) {
       try {
@@ -321,7 +362,6 @@
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
         osc.connect(gain);
         gain.connect(ctx.destination);
 
@@ -352,99 +392,88 @@
         { facingMode: "environment" },
         config,
         onScanSuccess,
-        onScanFailure
+        function () {}
       ).then(() => {
         document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
-      }).catch(err => {
-        document.getElementById("scannerStatus").textContent = "تعذر فتح الكاميرا، يرجى السماح بالصلاحيات أو استخدام الإدخال اليدوي";
+      }).catch(() => {
+        document.getElementById("scannerStatus").textContent = "تعذر فتح الكاميرا — يمكنك المسح من صورة أو الإدخال اليدوي";
       });
     }
 
-    function onScanSuccess(decodedText, decodedResult) {
+    function onScanSuccess(decodedText) {
       if (isProcessing) return;
       isProcessing = true;
-
-      document.getElementById("scannerStatus").textContent = "جاري الفحص...";
-      sendScanCode(decodedText);
+      sendAction('scan', { qrCode: decodedText });
     }
 
-    function onScanFailure(error) {
-      // تجاهل أخطاء عدم العثور اللحظية على QR
+    function triggerFileScan() {
+      document.getElementById("qrFileInput").click();
     }
 
-    function sendScanCode(code) {
-      displayResult('processing', 'جاري التواصل مع النظام...', code);
+    function handleFileScan(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !html5QrcodeScanner) return;
+      isProcessing = true;
+      html5QrcodeScanner.scanFile(file, true)
+        .then(decodedText => {
+          sendAction('scan', { qrCode: decodedText });
+        })
+        .catch(() => {
+          playBeep('error');
+          displayResult('error', 'لم يتم التعرف على QR', 'جرّب صورة أوضح أو استخدم الإدخال اليدوي');
+          isProcessing = false;
+        });
+      event.target.value = "";
+    }
 
-      if (typeof google !== "undefined" && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(onServerResponse)
-          .withFailureHandler(onServerError)
-          .registerScan(code);
-      } else {
-        // تجربة وهمية محلياً عند الاختيار بدون سيرفر
-        setTimeout(() => {
-          onServerResponse({
-            success: true,
-            type: 'employee',
-            name: 'موظف تجريبي',
-            department: 'المستشفى البيطري'
-          });
-        }, 800);
+    function sendAction(action, payload) {
+      const url = getApiUrl();
+      displayResult('processing', 'جاري الإرسال...', 'يرجى الانتظار لحظة');
+
+      if (!url) {
+        playBeep('error');
+        displayResult('error', 'رابط Apps Script غير مضبوط', 'اضغط على أيقونة ⚙️ أعلى اليمين لإدخال رابط /exec');
+        setTimeout(() => { isProcessing = false; }, 1800);
+        return;
       }
-    }
 
-    function onServerResponse(res) {
-      sessionCounter++;
-      document.getElementById("sessionCount").textContent = sessionCounter;
-
-      if (res && res.success) {
-        if (res.type === 'guest') {
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ action: action }, payload))
+      }).then(() => {
+        sessionCounter++;
+        document.getElementById("sessionCount").textContent = sessionCounter;
+        if (action === 'guest') {
           playBeep('guest');
-          displayResult('guest', 'تم تسجيل الضيف بنجاح', res.name);
+          displayResult('guest', 'تم إرسال تسجيل الضيف', payload.guestName || 'ضيف كريم');
         } else {
           playBeep('emp');
-          displayResult('emp', 'مرحباً ' + res.name, res.department || 'تم تسجيل الحضور');
+          displayResult('emp', 'تم إرسال رمز الباج', payload.qrCode || '');
         }
-      } else {
+      }).catch(() => {
         playBeep('error');
-        displayResult('error', 'رمز غير مسجل', res.message || 'الباج غير موجود في القائمة');
-      }
-
-      setTimeout(() => {
-        isProcessing = false;
-        document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
-      }, 2500);
-    }
-
-    function onServerError(err) {
-      playBeep('error');
-      displayResult('error', 'خطأ في الاتصال', 'يرجى التأكد من شبكة الإنترنت');
-      setTimeout(() => {
-        isProcessing = false;
-        document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
-      }, 2500);
+        displayResult('error', 'تعذر الاتصال بالشبكة', 'تحقق من الإنترنت أو رابط Apps Script');
+      }).finally(() => {
+        setTimeout(() => {
+          isProcessing = false;
+          document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
+        }, 2000);
+      });
     }
 
     function displayResult(status, title, sub) {
       const card = document.getElementById("resultCard");
-      const titleEl = document.getElementById("resultTitle");
-      const subEl = document.getElementById("resultSub");
-
       card.className = "result-card";
+      if (status === 'emp') card.classList.add("success-emp");
+      else if (status === 'guest') card.classList.add("success-guest");
+      else if (status === 'error') card.classList.add("error-scan");
 
-      if (status === 'emp') {
-        card.classList.add("success-emp");
-      } else if (status === 'guest') {
-        card.classList.add("success-guest");
-      } else if (status === 'error') {
-        card.classList.add("error-scan");
-      }
-
-      titleEl.textContent = title;
-      subEl.textContent = sub;
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultSub").textContent = sub;
     }
 
-    /* Modal Handlers */
     function openGuestModal() {
       document.getElementById("guestNameInput").value = "";
       document.getElementById("guestModal").classList.add("open");
@@ -457,23 +486,7 @@
     function submitGuest() {
       const gName = document.getElementById("guestNameInput").value.trim();
       closeGuestModal();
-      displayResult('processing', 'جاري تسجيل الضيف...', gName || 'ضيف كريم');
-
-      if (typeof google !== "undefined" && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(onServerResponse)
-          .withFailureHandler(onServerError)
-          .registerGuest(gName);
-      } else {
-        setTimeout(() => {
-          onServerResponse({
-            success: true,
-            type: 'guest',
-            name: gName || 'ضيف كريم',
-            department: 'زائر / ضيف'
-          });
-        }, 600);
-      }
+      sendAction('guest', { guestName: gName });
     }
 
     function openManualModal() {
@@ -489,11 +502,14 @@
       const code = document.getElementById("manualCodeInput").value.trim();
       if (!code) return;
       closeManualModal();
-      sendScanCode(code);
+      sendAction('scan', { qrCode: code });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       initScanner();
+      if (!getApiUrl()) {
+        displayResult('processing', 'أدخل رابط السكريبت أولاً', 'اضغط على ⚙️ في الأعلى للصق رابط Web App (/exec)');
+      }
     });
   </script>
 </body>
