@@ -132,6 +132,12 @@
     let sessionCounter = 0;
 
     function getApiUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = (params.get("api") || "").trim();
+      if (fromQuery) {
+        localStorage.setItem(API_STORAGE_KEY, fromQuery);
+        return fromQuery;
+      }
       return (localStorage.getItem(API_STORAGE_KEY) || "").trim();
     }
 
@@ -145,7 +151,7 @@
     }
 
     function saveApiUrl() {
-      const val = document.getElementById("apiUrlInput").value.trim();
+      const val = document.getElementById("apiUrlInput").value.trim().split("?")[0];
       localStorage.setItem(API_STORAGE_KEY, val);
       closeApiModal();
       displayResult('processing', 'تم حفظ الرابط', val ? 'جاهز للاتصال المباشر بالشيت' : 'يرجى إدخال الرابط');
@@ -200,7 +206,7 @@
     function onScanSuccess(decodedText) {
       if (isProcessing) return;
       isProcessing = true;
-      sendAction('scan', { qrCode: decodedText });
+      sendAction('scan', { qrCode: String(decodedText || '').trim() });
     }
 
     function triggerFileScan() {
@@ -213,7 +219,7 @@
       isProcessing = true;
       html5QrcodeScanner.scanFile(file, true)
         .then(decodedText => {
-          sendAction('scan', { qrCode: decodedText });
+          sendAction('scan', { qrCode: String(decodedText || '').trim() });
         })
         .catch(() => {
           playBeep('error');
@@ -223,9 +229,9 @@
       event.target.value = "";
     }
 
-    // إرسال عبر JSONP لاستلام اسم الشخص المقروء فوراً على شاشة الهاتف
     function sendAction(action, payload) {
-      const baseUrl = getApiUrl();
+      const rawUrl = getApiUrl();
+      const baseUrl = rawUrl.split("?")[0].trim();
       displayResult('processing', 'جاري الاستعلام عن البيانات...', 'يرجى الانتظار لحظة');
 
       if (!baseUrl) {
@@ -235,18 +241,34 @@
         return;
       }
 
-      const cbName = "jsonp_cb_" + Date.now();
+      const cbName = "jsonp_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
       let queryParams = "?action=" + encodeURIComponent(action) + "&callback=" + cbName;
 
       if (payload.qrCode) queryParams += "&qrCode=" + encodeURIComponent(payload.qrCode);
       if (payload.guestName) queryParams += "&guestName=" + encodeURIComponent(payload.guestName);
 
       const script = document.createElement("script");
-      script.src = baseUrl + queryParams;
+      let settled = false;
+
+      const cleanup = () => {
+        try { delete window[cbName]; } catch (e) {}
+        try { if (script.parentNode) script.parentNode.removeChild(script); } catch (e) {}
+      };
+
+      const timeoutId = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        playBeep('error');
+        displayResult('error', 'انتهت مهلة الاتصال', 'تأكد من استقرار الإنترنت أو جرّب مرة أخرى');
+        setTimeout(() => { isProcessing = false; }, 1800);
+      }, 10000);
 
       window[cbName] = function(res) {
-        delete window[cbName];
-        document.body.removeChild(script);
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        cleanup();
 
         sessionCounter++;
         document.getElementById("sessionCount").textContent = sessionCounter;
@@ -261,7 +283,7 @@
           }
         } else {
           playBeep('error');
-          displayResult('error', 'كود غير مسجل', res.message || 'غير موجود في قائمة الموظفين');
+          displayResult('error', 'كود غير مسجل', (res && res.message) || 'غير موجود في قائمة الموظفين');
         }
 
         setTimeout(() => {
@@ -271,13 +293,16 @@
       };
 
       script.onerror = function() {
-        delete window[cbName];
-        try { document.body.removeChild(script); } catch(e){}
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        cleanup();
         playBeep('error');
-        displayResult('error', 'خطأ في الاتصال', 'تأكد من صحة رابط Web App وشبكة الإنترنت');
+        displayResult('error', 'خطأ في الاتصال', 'تأكد من صحة رابط Web App وأن الوصول مضبوط على Anyone');
         setTimeout(() => { isProcessing = false; }, 2200);
       };
 
+      script.src = baseUrl + queryParams;
       document.body.appendChild(script);
     }
 
