@@ -33,6 +33,10 @@
     .reader-card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; align-items: center; margin-bottom: 12px; }
     #reader { width: 100%; max-width: 360px; border-radius: 14px; overflow: hidden; background: #000; }
     #reader video { object-fit: cover !important; border-radius: 14px; }
+    /* عكس صورة الكاميرا الأمامية لتسهيل توجيه الباج أمام الهاتف المثبّت */
+    #reader.mirror-front video { transform: scaleX(-1) !important; }
+    .cam-controls { display: flex; gap: 8px; width: 100%; max-width: 360px; margin-top: 10px; }
+    .cam-controls .btn { flex: 1; padding: 9px 10px; font-size: 0.82rem; }
     .scanner-status { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-top: 8px; text-align: center; }
     .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .btn { font-family: inherit; border: none; border-radius: 14px; padding: 13px; font-size: 0.92rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s ease; }
@@ -69,8 +73,12 @@
   </div>
 
   <div class="reader-card">
-    <div id="reader"></div>
-    <div class="scanner-status" id="scannerStatus">جاري تشغيل الكاميرا...</div>
+    <div id="reader" class="mirror-front"></div>
+    <div class="cam-controls">
+      <button class="btn btn-gold" id="switchCamBtn" onclick="switchCamera()">🔄 تبديل إلى الخلفية</button>
+      <button class="btn btn-ghost" onclick="toggleMirror()">↔️ عكس المرآة</button>
+    </div>
+    <div class="scanner-status" id="scannerStatus">جاري تشغيل الكاميرا الأمامية...</div>
   </div>
 
   <div class="action-grid">
@@ -83,7 +91,7 @@
 
   <div class="result-card" id="resultCard">
     <div class="result-title" id="resultTitle">جاهز للمسح</div>
-    <div class="result-sub" id="resultSub">وجّه الكاميرا نحو رمز QR في الباج</div>
+    <div class="result-sub" id="resultSub">مرّر رمز QR في الباج أمام الكاميرا الأمامية</div>
   </div>
 
   <!-- Guest Modal -->
@@ -127,9 +135,11 @@
 
   <script>
     const API_STORAGE_KEY = "basrah_vet_apps_script_url_v1";
+    const CAM_MODE_KEY = "basrah_vet_camera_facing_v1";
     let html5QrcodeScanner = null;
     let isProcessing = false;
     let sessionCounter = 0;
+    let currentFacingMode = localStorage.getItem(CAM_MODE_KEY) || "user"; // الافتراضي: الكاميرا الأمامية
 
     function getApiUrl() {
       const params = new URLSearchParams(window.location.search);
@@ -187,20 +197,68 @@
       } catch (e) {}
     }
 
-    function initScanner() {
-      html5QrcodeScanner = new Html5Qrcode("reader");
-      const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+    function updateCameraUI(mode) {
+      const readerEl = document.getElementById("reader");
+      const switchBtn = document.getElementById("switchCamBtn");
+      readerEl.classList.toggle("mirror-front", mode === "user");
+      switchBtn.textContent = mode === "user" ? "🔄 تبديل إلى الخلفية" : "🔄 تبديل إلى الأمامية";
+    }
 
-      html5QrcodeScanner.start(
-        { facingMode: "environment" },
-        config,
-        onScanSuccess,
-        function () {}
-      ).then(() => {
-        document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
-      }).catch(() => {
+    async function startScannerWithMode(mode) {
+      if (!html5QrcodeScanner) {
+        html5QrcodeScanner = new Html5Qrcode("reader");
+      }
+
+      const config = { fps: 12, qrbox: { width: 230, height: 230 } };
+      updateCameraUI(mode);
+
+      try {
+        if (html5QrcodeScanner.isScanning) {
+          await html5QrcodeScanner.stop();
+        }
+      } catch (e) {}
+
+      try {
+        await html5QrcodeScanner.start(
+          { facingMode: mode },
+          config,
+          onScanSuccess,
+          function () {}
+        );
+        currentFacingMode = mode;
+        localStorage.setItem(CAM_MODE_KEY, mode);
+        document.getElementById("scannerStatus").textContent =
+          mode === "user"
+            ? "الكاميرا الأمامية تعمل.. مرّر الباج أمام العدسة"
+            : "الكاميرا الخلفية تعمل.. وجه الباج نحو الإطار";
+      } catch (err) {
+        if (mode === "user") {
+          // في حال عدم وجود كاميرا أمامية في الجهاز، يتم الرجوع تلقائياً للخلفية
+          try {
+            await html5QrcodeScanner.start(
+              { facingMode: "environment" },
+              config,
+              onScanSuccess,
+              function () {}
+            );
+            currentFacingMode = "environment";
+            updateCameraUI("environment");
+            document.getElementById("scannerStatus").textContent = "تم تشغيل الكاميرا المتاحة.. وجه الباج نحو الإطار";
+            return;
+          } catch (fallbackErr) {}
+        }
         document.getElementById("scannerStatus").textContent = "تعذر فتح الكاميرا — يمكنك المسح من صورة أو الإدخال اليدوي";
-      });
+      }
+    }
+
+    function switchCamera() {
+      const nextMode = currentFacingMode === "user" ? "environment" : "user";
+      document.getElementById("scannerStatus").textContent = "جاري تبديل الكاميرا...";
+      startScannerWithMode(nextMode);
+    }
+
+    function toggleMirror() {
+      document.getElementById("reader").classList.toggle("mirror-front");
     }
 
     function onScanSuccess(decodedText) {
@@ -288,7 +346,10 @@
 
         setTimeout(() => {
           isProcessing = false;
-          document.getElementById("scannerStatus").textContent = "الكاميرا تعمل.. وجه الباج نحو الإطار";
+          document.getElementById("scannerStatus").textContent =
+            currentFacingMode === "user"
+              ? "الكاميرا الأمامية تعمل.. مرّر الباج أمام العدسة"
+              : "الكاميرا الخلفية تعمل.. وجه الباج نحو الإطار";
         }, 2200);
       };
 
@@ -349,7 +410,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      initScanner();
+      startScannerWithMode(currentFacingMode);
       if (!getApiUrl()) {
         openApiModal();
       }
